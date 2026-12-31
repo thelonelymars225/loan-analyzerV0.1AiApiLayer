@@ -24,15 +24,23 @@ export const CONTRACT_COLUMNS = {
 };
 
 /**
- * Arabic names the columns go by in Saudi HR and payroll exports. Headers are compared
- * loosely (see headerKey), so "Employee ID", "employee_id" and "رقم الهوية / الإقامة" match too.
+ * Other names the columns go by: first the Arabic ones in Saudi HR and payroll exports, then
+ * the field tags of HRSD's WPS wage file specification (MOL-ID, MOL-BAS, ...). Headers are
+ * compared loosely (see headerKey), so "Employee ID", "employee_id" and "رقم الهوية / الإقامة"
+ * match too.
  */
-const ARABIC_NAMES: Record<string, string[]> = {
-  EmployeeID: ["رقم الهوية", "رقم الإقامة", "رقم الهوية / الإقامة", "رقم الهوية/الإقامة"],
-  EmployeeName: ["اسم الموظف", "اسم العامل", "الاسم"],
-  BasicSalary: ["الراتب الأساسي", "الأجر الأساسي"],
-  HousingAllowance: ["بدل السكن"],
-  OtherAllowances: ["البدلات الأخرى", "بدلات أخرى"],
+const ALIASES: Record<string, string[]> = {
+  EmployeeID: [
+    "رقم الهوية",
+    "رقم الإقامة",
+    "رقم الهوية / الإقامة",
+    "رقم الهوية/الإقامة",
+    "MOL-ID",
+  ],
+  EmployeeName: ["اسم الموظف", "اسم العامل", "الاسم", "59-NAME"],
+  BasicSalary: ["الراتب الأساسي", "الأجر الأساسي", "MOL-BAS"],
+  HousingAllowance: ["بدل السكن", "MOL-HAL"],
+  OtherAllowances: ["البدلات الأخرى", "بدلات أخرى", "MOL-OEA"],
   TransportAllowance: ["بدل النقل", "بدل المواصلات"],
   TotalWage: ["إجمالي الأجر", "إجمالي الراتب", "الإجمالي"],
   Source: ["المصدر"],
@@ -88,7 +96,7 @@ function readRows(text: string, columns: Record<string, string>): Map<string, st
   const missing = names.filter((name) => !header.includes(name));
   if (missing.length > 0) {
     const described = missing.map((name) => {
-      const arabic = ARABIC_NAMES[name]?.[0];
+      const arabic = ALIASES[name]?.[0];
       return arabic ? `${name} (${arabic})` : name;
     });
     throw new WageFileError(`Missing columns: ${described.join(", ")}.`);
@@ -105,7 +113,7 @@ function readRows(text: string, columns: Record<string, string>): Map<string, st
 function columnName(cell: string, names: string[]): string {
   const key = headerKey(cell);
   const match = names.find((name) =>
-    [name, ...(ARABIC_NAMES[name] ?? [])].some((alias) => headerKey(alias) === key),
+    [name, ...(ALIASES[name] ?? [])].some((alias) => headerKey(alias) === key),
   );
   return match ?? cell;
 }

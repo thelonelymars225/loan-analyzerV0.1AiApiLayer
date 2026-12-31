@@ -13,6 +13,7 @@
     "typecheck": "pnpm -r --parallel typecheck",
     "test": "vitest run",
     "check": "pnpm lint && pnpm typecheck && pnpm test",
+    "smoke": "tsx tools/smoke.ts",
     "dev:api": "pnpm --filter @rater/api dev",
     "dev:worker": "pnpm --filter @rater/worker dev",
     "dev:web": "pnpm --filter @rater/web dev",

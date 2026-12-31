@@ -233,6 +233,9 @@ pnpm format:check     # prettier
 - `apps/worker/test/eval-cases.test.ts` rates the cases in `evals/cases` (synthetic Qiwa PDFs
   with made-up people and companies) with the offline analyser and checks each against its
   `expected.json`: status, fields, findings, deadlines and score range.
+- `pnpm smoke` runs a small mock set through a running stack (Docker or `pnpm dev:*`):
+  four ratings and one wage check against a mock Mudad wage file. See
+  [evals/smoke](evals/smoke/README.md).
 
 CI (`.github/workflows/ci.yml`) runs the same checks and the web build on pull requests and
 on pushes to `main` (a push to a pull request's branch runs once, as the pull request). It

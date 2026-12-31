@@ -85,6 +85,21 @@ it("reads Arabic or loosely written column names, a title row and Arabic digits"
   expect(readPayrollCsv(english)[0]?.employeeId).toBe("1");
 });
 
+it("reads a wage file headed by the WPS field tags (MOL-ID, MOL-BAS, ...)", () => {
+  const csv = readFileSync(
+    new URL("../../../../evals/smoke/mudad-wage-file.csv", import.meta.url),
+    "utf8",
+  );
+  expect(readPayrollCsv(csv)[1]).toEqual({
+    employeeId: "1000000103",
+    name: "Haya Example",
+    basic: 11000,
+    housing: 2250,
+    transport: 1200,
+    total: 14450,
+  });
+});
+
 it("flags a person listed twice instead of comparing one of the rows", () => {
   const row = { employeeId: "1000000011", name: null, housing: 0, transport: 0 };
   const qiwa = [{ ...row, basic: 9000, total: 9000 }];

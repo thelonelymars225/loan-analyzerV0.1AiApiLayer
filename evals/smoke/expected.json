@@ -1,0 +1,16 @@
+{
+  "ratings": [
+    "11-clean-fixed-term",
+    "01-fixed-term-project-conflict",
+    "13-needs-review-wage-mismatch",
+    "14-rejected-company-agreement"
+  ],
+  "wageCheck": {
+    "1000000101": [],
+    "1000000103": ["payroll_differs:basic", "underpaid:total"],
+    "2000000104": ["payroll_differs:housing", "underpaid:total"],
+    "1000000108": [],
+    "2000000109": ["not_paid:total"],
+    "1000000199": ["no_contract:null"]
+  }
+}
